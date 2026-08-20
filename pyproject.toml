@@ -1,0 +1,16 @@
+# pre-commit hook definitions that use `language: python` make pre-commit
+# always expect the repo to be source for a Python distribution package
+# (it's installed in the virtual environment as `.` along with additional
+# dependencies). This empty Python package is not supposed to go anywhere,
+# it's only to satisfy pre-commit.
+
+[build-system]
+requires = ["setuptools"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cc-hooks-meta"
+version = "1.0.0"
+
+[tool.setuptools]
+packages = []

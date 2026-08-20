@@ -1,0 +1,24 @@
+- id: check-cc-compatible-filenames
+  name: Check filenames for compatibility with ComputerCraft
+  description: >
+    Check that filenames only contains codepoints that match in Unicode
+    and in ComputerCraft terminal encoding.
+  language: fail
+  entry: >
+    Filenames must only contain codepoints matching in Unicode
+    and in CC:T terminal encoding.
+  files: '[^\x00\x0A\x0D\x20-\x7E\u00A0-\u00FF]'
+
+- id: check-cc-compatible-content
+  name: Check files content for compatibility with ComputerCraft
+  description: >
+    Check that files only contains codepoints that match in Unicode
+    and in ComputerCraft terminal encoding.
+  entry: >-
+    pre-commit-pygrep-txt --encoding=utf-8
+    '[^\x00\x0A\x0D\x20-\x7E\u00A0-\u00FF]'
+  language: python
+  types: [text]
+  pass_filenames: true
+  additional_dependencies:
+  - "pre-commit-pygrep-txt==1.0.1"
